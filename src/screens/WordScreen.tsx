@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import BackHeader from '../components/BackHeader';
 import Button from '../components/Button';
-import { CATEGORIES } from '../data/words';
+import { CATEGORIES_WITH_ANY } from '../data/words';
 import { radius, ui } from '../theme';
 
 interface Props {
@@ -14,7 +14,7 @@ export default function WordScreen({ onBack }: Props) {
   const [result, setResult] = useState<string | null>(null);
 
   function handleGenerate() {
-    const category = CATEGORIES.find((c) => c.id === categoryId);
+    const category = CATEGORIES_WITH_ANY.find((c) => c.id === categoryId);
     if (!category) return;
     const word = category.words[Math.floor(Math.random() * category.words.length)];
     setResult(word);
@@ -25,7 +25,7 @@ export default function WordScreen({ onBack }: Props) {
       <BackHeader title="Word" onBack={onBack} />
 
       <ScrollView contentContainerStyle={styles.chips}>
-        {CATEGORIES.map((category) => {
+        {CATEGORIES_WITH_ANY.map((category) => {
           const isSelected = category.id === categoryId;
           return (
             <Pressable
@@ -44,7 +44,7 @@ export default function WordScreen({ onBack }: Props) {
 
       {result && (
         <View style={styles.resultCard}>
-          <Text style={styles.resultLabel}>{CATEGORIES.find((c) => c.id === categoryId)?.label}</Text>
+          <Text style={styles.resultLabel}>{CATEGORIES_WITH_ANY.find((c) => c.id === categoryId)?.label}</Text>
           <Text style={styles.resultWord}>{result}</Text>
         </View>
       )}
